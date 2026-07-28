@@ -1,0 +1,250 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Signature palette — lighter, more visible */
+  --background: oklch(0.18 0.006 285);
+  --foreground: oklch(0.985 0 0);
+
+  --ink: oklch(0.24 0.006 285); /* elevated surface */
+  --ink-2: oklch(0.29 0.007 285); /* card */
+  --line: oklch(1 0 0 / 14%);
+
+  --card: oklch(0.24 0.006 285);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.24 0.006 285);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Primary = signature red */
+  --primary: oklch(0.66 0.245 27);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.3 0.006 285);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.3 0.006 285);
+  --muted-foreground: oklch(0.82 0.008 285);
+  --accent: oklch(0.66 0.245 27);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.66 0.245 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.66 0.245 27);
+
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--primary);
+    color: white;
+  }
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Noise texture overlay */
+@utility noise {
+  position: relative;
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--ink) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--line);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--ink) 80%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--line);
+}
+
+@utility text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-red {
+  background: linear-gradient(135deg, #ff5a5a 0%, #ff2d2d 50%, #b30000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility ambient-red {
+  background: radial-gradient(
+    600px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 60%
+  );
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+@utility btn-magnetic {
+  position: relative;
+  isolation: isolate;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@utility marquee {
+  display: flex;
+  gap: 4rem;
+  animation: marquee-scroll 40s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 70%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in oklab, var(--primary) 0%, transparent); }
+}
+
+@utility pulse-dot {
+  animation: pulse-red 2s ease-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@utility float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes float-slower {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-22px) rotate(-1.5deg); }
+}
+
+@utility float-slower {
+  animation: float-slower 11s ease-in-out infinite;
+}
+
+/* Hide native cursor on desktop where custom cursor is used */
+@media (pointer: fine) {
+  html, body, * {
+    cursor: none !important;
+  }
+}
+
+/* ============ Connected scroll effects ============ */
+.fx-section {
+  position: relative;
+  opacity: var(--fx-o, 1);
+  transform: translate3d(0, var(--fx-y, 0), 0) scale(var(--fx-s, 1));
+  transition: opacity 0.6s ease, filter 0.6s ease;
+  will-change: transform, opacity;
+}
+
+.fx-section > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--fx-i, 0) * 40ms);
+}
+.fx-section.fx-in > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 40%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.fx-section.fx-in::before { opacity: 1; }
